@@ -1,0 +1,109 @@
+/* ---------------------------------------------------------------- fonts --
+   All self-hosted, so nothing is fetched from Google at runtime — two extra DNS
+   + TLS round trips is exactly what you don't want on a cold tap over cellular.
+   Both faces are SIL Open Font License; see public/fonts/LICENSE.md.
+
+   TT2020 Style E is the letter's voice. The original is a 3.3 MB TTF carrying
+   7,275 glyphs, because TT2020 fakes typewriter irregularity by holding several
+   cuts of every character and cycling them through `calt`. Subsetting to Latin
+   and compressing to woff2 takes it to 200 KB with `calt` and all its
+   alternates intact — the irregularity survives. See scripts/subset-fonts.sh.  */
+
+@font-face {
+  font-family: 'TT2020E';
+  src: url('/fonts/TT2020StyleE-subset.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('/fonts/CourierPrime-400-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('/fonts/CourierPrime-400italic-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* --------------------------------------------------------------- tokens -- */
+
+:root {
+  /* The colour around the paper. Set from `background.color` in
+     letter.config.ts (as an inline style on <html>); this is only the fallback. */
+  --desk: #345161;
+  --ink: #2c2318;
+  --ink-body: rgba(38, 29, 20, 0.94);
+  --ink-faint: #5f5445;
+  --accent: #8c3a28;
+  --paper-a: #f9f4ec;
+  --paper-b: #f5eee3;
+  --paper-c: #f0e8db;
+
+  /* The caret and the text selection take a tint of the background colour, so
+     they belong to the same room as the desk whatever colour it is. */
+  --caret: color-mix(in oklab, var(--desk) 60%, var(--ink));
+  --select: color-mix(in srgb, var(--desk) 34%, transparent);
+  --player-bg: rgba(11, 21, 28, 0.93);
+  --player-fg: #d2dde4;
+  --player-title: #c6d4de;
+  --player-sub: #8698a6;
+  --progress: #9cbccf;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--desk);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  color: var(--ink);
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  overscroll-behavior-y: none;
+}
+
+::selection {
+  background: var(--select);
+}
+
+/* Visible focus, in the letter's own ink rather than a browser blue ring. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+
+/* Keyframes live in Letter.module.css, not here. CSS Modules scopes
+   `animation-name` references, so a module rule pointing at a globally-declared
+   keyframe resolves to a scoped name that does not exist and the animation
+   silently never runs. Definition and reference have to share a file. */
+
+/* --------------------------------------------------------- reduced motion --
+   The letter is simply present: no typing, no blinking. The component also skips the typewriter entirely — this only
+   catches the CSS half. */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
