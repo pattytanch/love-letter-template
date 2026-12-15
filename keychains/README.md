@@ -17,3 +17,18 @@ link to it (any NFC writer app, as a **URL** record).
 
 These files are only for printing. They aren't part of the website, and
 deleting this folder from your copy changes nothing about the letter.
+
+## Photo template
+
+[`Photo Template - 2x3 in.png`](<Photo Template - 2x3 in.png>) is a cutting
+guide for the photos that go in the keychains. It's sized for 2 × 3 inch photo
+paper and has three 1-inch photo squares, each with a tab. The middle one is for
+the mini CRT.
+
+1. Open the template in any app with layers (Canva, Procreate, Photoshop) as a
+   2 × 3 inch canvas.
+2. Put a photo under each square. The template's background is see-through, so
+   the cut lines sit on top of your photos.
+3. Print it to fill a 2 × 3 inch sheet of photo paper, such as the sticker
+   paper for Canon Ivy, HP Sprocket or Kodak Step printers.
+4. Cut along the lines.

@@ -107,8 +107,9 @@ commas and full stops (1 brisk, 2 very deliberate).
 **Tab title.** `pageTitle` in `letter.config.ts`.
 
 **A keychain to tap.** [`keychains/`](keychains/) has 3D-printable photo
-keychains (a mini CRT TV, a jelly phone and a strawberry egg). Add an NFC sticker
-with your letter's link and the keychain opens the letter.
+keychains (a mini CRT TV, a jelly phone and a strawberry egg) and a template for
+cutting the photos that go in them. Add an NFC sticker with your letter's link
+and the keychain opens the letter.
 
 **Preview on your computer.** With [Node.js](https://nodejs.org) 20 or newer:
 
