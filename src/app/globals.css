@@ -46,8 +46,8 @@
   --paper-b: #f5eee3;
   --paper-c: #f0e8db;
 
-  /* The caret and the text selection take a tint of the background colour, so
-     they belong to the same room as the desk whatever colour it is. */
+  /* The caret and the text selection are tinted with the background colour, so
+     they match whatever colour is chosen. */
   --caret: color-mix(in oklab, var(--desk) 60%, var(--ink));
   --select: color-mix(in srgb, var(--desk) 34%, transparent);
   --player-bg: rgba(11, 21, 28, 0.93);

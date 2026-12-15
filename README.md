@@ -1,12 +1,12 @@
 # A letter that types itself
 
-A one-page website for one letter. When it's opened, your words type themselves
-out on a sheet of paper, at the pace a person would write them, while a song
-plays. No accounts, no backend, nothing to maintain.
+A one-page website for one letter. When someone opens it, your words type
+themselves out on a sheet of paper at the pace a person would write them, while
+a song plays.
 
-You change three things: **the words, the song, and the background**. All of it
-happens in one file, [`letter.config.ts`](letter.config.ts), plus two folders
-for your files. No coding needed, and you can do it all on github.com.
+To make it yours, you edit the words, the song and the background in one file,
+[`letter.config.ts`](letter.config.ts), and upload your song and photo to two
+folders. You can do all of it on github.com without writing any code.
 
 ---
 
@@ -39,10 +39,10 @@ Alex`,
 ```
 
 - Each paragraph goes inside its own pair of backticks `` ` `` with a comma after it.
-- Apostrophes and quotes are fine. Backticks inside your text are not.
+- Apostrophes and quotes are fine, but don't use backticks inside your text.
 - Press Enter inside a paragraph for a line break (good for sign-offs).
-- **About 1,500 characters** fits on one sheet on a laptop. Longer works too,
-  the paper just grows and the page scrolls.
+- About 1,500 characters fits on one sheet on a laptop. A longer letter makes
+  the paper taller and the page scrolls.
 
 Click **Commit changes** to save.
 
@@ -78,10 +78,10 @@ background: {
 
 Use a JPG about 1,500 px wide and under 500 KB. Darker or slightly hazy photos
 work best because the paper stands out against them. If you swap the photo
-later, give the new file a **new name**, or some browsers will keep showing the
-old one.
+later, give the new file a new name, or some browsers will keep showing the old
+one.
 
-No photo? Just pick a `color` and the background becomes a soft gradient of it.
+Without a photo, the background is a soft gradient of `color`.
 
 ### 5. Put it online (free)
 
@@ -126,19 +126,18 @@ Then open http://localhost:3000. Changes show up as you save.
 
 ## Good to know
 
-- **The letter waits for the music.** Browsers don't allow sound until the
-  visitor taps something, so the first tap starts the song and the typing. If
-  nobody taps, a small *press play to begin* appears.
-- **On iPhone, the silent switch mutes the music.** No website can get around
-  that.
-- **Skip and replay** sit at the top right of the paper.
+- The letter waits for the music. Browsers don't allow sound until the visitor
+  taps something, so the first tap starts the song and the typing. If nobody
+  taps, a small "press play to begin" appears.
+- On iPhone, the silent switch mutes the music, and a website can't override it.
+- Skip and replay are at the top right of the paper.
 - The typewriter font covers English letters and punctuation. Accented letters,
   other alphabets and emoji still show up, in a plainer fallback font.
 - People who've set their device to reduce motion see the whole letter at once,
   without the typing.
 
-Curious how the paper, pacing, sound and grain are made? See
-[`docs/how-it-works.md`](docs/how-it-works.md).
+[`docs/how-it-works.md`](docs/how-it-works.md) explains how the paper, pacing,
+sound and grain are made.
 
 Fonts: TT2020 and Courier Prime, both under the SIL Open Font License
 ([details](public/fonts/LICENSE.md)).

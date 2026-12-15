@@ -1,6 +1,7 @@
 # How it works
 
-For anyone who wants to go past [`letter.config.ts`](../letter.config.ts).
+This is for anyone who wants to change more than
+[`letter.config.ts`](../letter.config.ts).
 
 ```
 letter.config.ts                    ← the letter, song, background (edit this)
@@ -15,8 +16,8 @@ public/                             fonts, textures, audio, your files (served)
 ```
 
 It's a Next.js site with `output: 'export'`, so `npm run build` writes plain
-static files to `out/` that any static host can serve. No environment variables,
-no server.
+static files to `out/` that any static host can serve. It needs no environment
+variables or server.
 
 ---
 
@@ -24,9 +25,9 @@ no server.
 
 `typing.speed` and `typing.pauses` in the config do different things on purpose.
 `pauses` scales only the stops after a comma, a full stop or a paragraph break,
-and leaves the keystrokes alone. Slowing the keystrokes makes the writer seem
-hesitant *at the keys*, which reads as laboured. Lengthening the pauses makes
-them seem to be thinking *between phrases*, which reads as feeling.
+and leaves the keystrokes alone. Slower keystrokes make the typing look
+laboured, while longer pauses make the writer look like they're thinking between
+phrases.
 
 The rest of the curve (the jitter, the occasional quick run at a phrase, the
 longer beat after a full stop than a comma) lives in
@@ -36,23 +37,23 @@ It runs on `requestAnimationFrame` against a wall clock rather than a chain of
 `setTimeout`s, and React only re-renders when a whole paragraph lands; the
 paragraph being typed is written straight to a DOM node. That's about 20
 renders per letter instead of one per character. Catch-up after a stall (a
-throttled phone, a backgrounded tab) is capped rather than discarded, so the
-letter never crawls.
+throttled phone, a backgrounded tab) is capped rather than thrown away, so a slow
+phone doesn't drop to one character per frame.
 
 ## The paper
 
 Every paragraph is in the layout from the first frame; the ones not yet typed
 are `visibility: hidden`, so they hold their space without showing. The sheet is
-its final height immediately and **nothing on it ever moves**: the folds, the
-mottle and the fibre stay put while you read.
+its final height from the start, so the folds, mottle and fibre stay put while
+you read.
 
 The same trick runs inside the paragraph being typed: the untyped remainder sits
 right after the cursor, invisible, so line breaks match the finished paragraph
 and no line ever reflows. The cursor has a negative right margin to cancel its
 own width for the same reason.
 
-The sheet's proportions are a minimum, not a limit. A letter that fits gets a
-sheet that shape; a longer one makes the sheet taller instead of being cut off.
+The sheet's proportions set its minimum size. A letter that fits gets a sheet
+that shape, and a longer one makes the sheet taller so nothing gets cut off.
 Type is sized from the sheet's width (`cqw`), so the letter breaks into the same
 lines at every screen size.
 
@@ -64,10 +65,9 @@ The surface is a seamless tile baked by
 python3 scripts/paper-texture.py public/textures/paper.png
 ```
 
-Directional fibre at three scales, filtered in the frequency domain (which makes
-the tile wrap for free), sparse darker specks of pulp, and soft mottle. `DEPTH`
-at the top of the script is how much fibre; past about 0.10 it reads as
-woodgrain.
+The tile has directional fibre at three scales, filtered in the frequency domain
+so it wraps seamlessly, plus sparse darker specks and soft mottle. `DEPTH` at the
+top of the script sets how much fibre; past about 0.10 it looks like woodgrain.
 
 ## Music
 
@@ -76,12 +76,11 @@ speakers, and that drives the 13 bars in the player. The bands are spaced
 logarithmically, roughly how the ear divides pitch, so they follow the song
 instead of piling up in the treble.
 
-With no song file, `src/lib/audio.ts` synthesizes a slow four-voice pad so
-there's always something to hear.
+With no song file, `src/lib/audio.ts` synthesizes a slow four-voice pad instead.
 
-The page tries to autoplay, and when the browser refuses (it usually will on a
-cold open), the next tap anywhere starts the music. Typing waits for the music
-to actually be playing, so the letter never types itself out over silence.
+The page tries to autoplay, and when the browser refuses (it usually does on a
+cold open), the next tap anywhere starts the music. Typing doesn't start until
+the music is playing.
 
 The song is only downloaded once play starts (`preload="none"`). To shrink a
 big file, [ffmpeg](https://ffmpeg.org) does it in one line (~128 kbps, tags and
@@ -97,10 +96,10 @@ another site.
 
 ## The keypress
 
-Several real recordings of one key, laid end to end in
-[`public/audio/keys.wav`](../public/audio/keys.wav), with a random one played
-per keystroke. One sample on repeat sounds like a loop; a handful sounds like
-typing. Settings are in [`src/content/letter.ts`](../src/content/letter.ts):
+[`public/audio/keys.wav`](../public/audio/keys.wav) holds several recordings of
+one key, laid end to end. Each keystroke plays one at random, so the clicks
+don't repeat like a loop. Settings are in
+[`src/content/letter.ts`](../src/content/letter.ts):
 
 ```ts
 keySoundSrc: '/audio/keys.wav',  // '' synthesizes a click instead
@@ -137,8 +136,8 @@ Drop `plain` for the dithered PNG version.
 
 ### The grain
 
-The moving film grain over the background is a small WebGL fragment shader,
-not an image (a PNG of noise would be about 2 MB). It renders at half
+A small WebGL fragment shader draws the moving film grain over the background.
+A PNG of the same noise would be about 2 MB. It renders at half
 resolution, is capped at 30 fps and stops while the tab is hidden. Without
 WebGL, or with reduced motion on, it's painted once and left still. `opacity`
 on `.grain` sets how much.
@@ -153,7 +152,7 @@ All fonts are self-hosted, so nothing is fetched from Google on load.
 
 ## Reduced motion
 
-With `prefers-reduced-motion: reduce`, the whole letter is present at once: no
-typing, no blinking cursor, a still visualizer. The full text is also in the
+With `prefers-reduced-motion: reduce`, the whole letter appears at once, with no
+typing, cursor blink or moving visualizer. The full text is also in the
 page from the first paint in a visually hidden block, so screen readers never
 wait for the animation.

@@ -171,11 +171,11 @@
      half of what a desktop does — meaning the paper would have to be sized for
      the worst case and look empty everywhere else. */
   container-type: inline-size;
-  /* No `overflow: hidden` on purpose. Without it the ratio is a minimum, not a
-     limit: a letter that fits gets exactly this sheet, and one that runs long
-     makes the sheet taller instead of having its last lines cut off. Every
-     paragraph is in the layout from the first frame (see .pending), so either
-     way the sheet is its final height before a single key strikes. */
+  /* There's no `overflow: hidden` here, so the ratio sets a minimum size. A
+     letter that fits gets exactly this sheet, and a longer one makes the sheet
+     taller so its last lines aren't cut off. Every paragraph is in the layout
+     from the first frame (see .pending), so the sheet reaches its final height
+     before the first key types. */
 }
 
 /* ------------------------------------------------------------- controls -- */
@@ -309,9 +309,8 @@
   }
 
   .sheet {
-    /* A minimum, not a fixed size (see .sheet above): a short letter still
-       looks like a sheet of paper, and a long one makes it as tall as it
-       needs to be. */
+    /* A minimum size (see .sheet above). A short letter still looks like a
+       sheet of paper, and a long one makes it as tall as it needs to be. */
     aspect-ratio: 1 / 1.5;
   }
 
