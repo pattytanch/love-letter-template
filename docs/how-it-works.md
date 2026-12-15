@@ -17,7 +17,20 @@ public/                             fonts, textures, audio, your files (served)
 
 It's a Next.js site with `output: 'export'`, so `npm run build` writes plain
 static files to `out/` that any static host can serve. It needs no environment
-variables or server.
+variables or server. On Netlify or Cloudflare Pages, set the build command to
+`npm run build` and the output folder to `out`.
+
+To run it on your computer, with [Node.js](https://nodejs.org) 20 or newer:
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Then open http://localhost:3000. Changes show up as you save.
 
 ---
 

@@ -1,34 +1,29 @@
 # Photo keychains
 
-3D-printable keychains to go with the letter:
+3D-printable keychains to go with the letter. Open them in any slicer (Bambu
+Studio, OrcaSlicer, PrusaSlicer, Cura) and print.
 
 | File | What it is |
 | --- | --- |
-| `Plain Mini CRT.stl` | a little CRT TV |
-| `Jelly Float Phone - Smooth Raised Buttons.stl` | a jelly phone with raised buttons |
-| `Strawberry Egg - Body.stl` | a strawberry tamagotchi-style egg |
+| `Plain Mini CRT.stl` | mini CRT TV |
+| `Jelly Float Phone - Smooth Raised Buttons.stl` | jelly phone |
+| `Strawberry Egg - Body.stl` | strawberry tamagotchi egg |
 
-Open any of them in your slicer (Bambu Studio, OrcaSlicer, PrusaSlicer, Cura)
-and print. They were printed on a Bambu Lab P2S in white silk and matte pink
-filament.
+These were printed on a Bambu Lab P2S in white silk and matte pink.
 
-To make a keychain open the letter, add an NFC sticker and write your letter's
-link to it (any NFC writer app, as a **URL** record).
+Add an NFC sticker with your letter's link (use any NFC writer app) and the
+keychain opens the letter.
 
-These files are only for printing. They aren't part of the website, and
-deleting this folder from your copy changes nothing about the letter.
+This folder isn't part of the website. Delete it if you don't need it.
 
 ## Photo template
 
 [`Photo Template - 2x3 in.png`](<Photo Template - 2x3 in.png>) is a cutting
-guide for the photos that go in the keychains. It's sized for 2 × 3 inch photo
-paper and has three 1-inch photo squares, each with a tab. From top to bottom,
-they're for the strawberry egg, the mini CRT and the jelly phone.
+guide for 2 × 3 inch photo paper. From top to bottom, its three 1-inch squares
+fit the strawberry egg, the mini CRT and the jelly phone.
 
-1. Open the template in any app with layers (Canva, Procreate, Photoshop) as a
-   2 × 3 inch canvas.
-2. Put a photo under each square. The template's background is see-through, so
-   the cut lines sit on top of your photos.
-3. Print it to fill a 2 × 3 inch sheet of photo paper, such as the sticker
-   paper for Canon Ivy, HP Sprocket or Kodak Step printers.
-4. Cut along the lines.
+1. In an app with layers (Canva, Procreate, Photoshop), make a 2 × 3 inch
+   canvas and put the template on top.
+2. Put a photo under each square.
+3. Print on 2 × 3 photo paper (Canon Ivy, HP Sprocket, Kodak Step) and cut
+   along the lines.
