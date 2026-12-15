@@ -1,0 +1,493 @@
+/* Every visual value, in one place. The background photo and colour come from
+   letter.config.ts; everything else here is the look of the paper. */
+
+.stage {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* One colour from letter.config.ts, lit from above and falling to dark at
+     the edges. Shows on its own when there is no photo, and around a photo
+     while it loads. */
+  background: radial-gradient(
+    120% 90% at 50% 8%,
+    color-mix(in oklab, var(--desk) 78%, white) 0%,
+    var(--desk) 46%,
+    color-mix(in oklab, var(--desk) 42%, black) 100%
+  );
+  color: var(--ink);
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* The photo from letter.config.ts, sitting under everything else. The image
+   and which part of it shows (`background-position`) are set inline from the
+   config; this is everything else about it. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-size: cover;
+  background-repeat: no-repeat;
+  /* The one number to turn if the photo should sit further back. Lower lets
+     the background colour show through. */
+  opacity: 1;
+}
+
+/* Film grain over the photograph.
+   Animated by a fragment shader when WebGL is available, painted once by the 2D
+   canvas when it is not — same element either way. Half resolution on purpose:
+   grain does not want device pixels, and the chunkier cell reads more like
+   film. `overlay` darkens as much as it lightens, so it stays subtle. */
+.grain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  z-index: 2;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    radial-gradient(70% 55% at 50% 38%, rgba(255, 240, 206, 0.16) 0%, rgba(0, 0, 0, 0) 62%),
+    radial-gradient(120% 100% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.10) 100%);
+}
+
+.column {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Centred in the viewport rather than sitting near the top. The extra bottom
+     padding is the player's share, so the sheet centres in the space above it
+     rather than behind it. */
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 4vh clamp(11px, 3vw, 20px) 7vh;
+}
+
+/* ---------------------------------------------------------------- paper -- */
+
+.sheetWrap {
+  position: relative;
+  /* The sheet's height follows its width (A4), so to make the whole sheet fit
+     on screen without scrolling we cap the *width* by the viewport height:
+     71vh x 1.2 is about 85vh of sheet, which leaves room for the column
+     padding and the player. */
+  width: min(760px, 100%, 71vh);
+}
+
+/* The sheet's surface: a seamless fibre tile baked by scripts/paper-texture.py.
+   z-index -1 keeps it inside the sheet's stacking context — above the paper
+   colour, below the text — so the ink is not printed through it. */
+.paperGrain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url('/textures/paper.png');
+  background-repeat: repeat;
+  background-size: 210px 210px;
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+  border-radius: 2px;
+}
+
+/* The two folds the letter arrived in.
+   A hairline does not read as a fold. A real crease is a shallow valley: the
+   paper shades into it on one side and catches the light coming back out of it
+   on the other, across several pixels. */
+.crease {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: 14px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(122, 98, 62, 0) 0%,
+    rgba(122, 98, 62, 0.045) 42%,
+    rgba(122, 98, 62, 0.06) 49%,
+    rgba(255, 252, 244, 0.30) 56%,
+    rgba(255, 252, 244, 0) 100%
+  );
+}
+/* Thirds is how a letter is actually folded, but on a sheet this long the two
+   creases crowd each other in the middle of the screen. Pushed out to quarters
+   so they read as two separate folds rather than a pair. */
+.creaseTop { top: calc(25% - 7px) }
+.creaseBottom { top: calc(75% - 7px) }
+
+.sheet {
+  position: relative;
+  z-index: 3;
+  background:
+    /* Mottle — paper is never one even tone. Large, very soft and off-centre,
+       so it never reads as a repeat. */
+    radial-gradient(80% 55% at 18% 12%, rgba(255, 253, 246, 0.55) 0%, rgba(255, 253, 246, 0) 60%),
+    radial-gradient(70% 50% at 88% 72%, rgba(190, 170, 138, 0.11) 0%, rgba(190, 170, 138, 0) 62%),
+    radial-gradient(55% 40% at 42% 96%, rgba(190, 170, 138, 0.08) 0%, rgba(190, 170, 138, 0) 70%),
+    linear-gradient(172deg, var(--paper-a) 0%, var(--paper-b) 52%, var(--paper-c) 100%);
+  padding: 5.5% 6%;
+  border-radius: 2px;
+  box-shadow:
+    /* The lit top edge of a sheet with thickness. */
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    /* Edges pick up shade — paper is never lit flat to its own border. */
+    inset 0 0 46px rgba(122, 98, 62, 0.05),
+    inset 0 0 0 1px rgba(122, 98, 62, 0.05),
+    /* A contact shadow only. The heavy lifted one (42px blur at 72% black) made
+       the sheet hover well above the desk — which is not how a letter someone
+       set down behaves. What is left is the little dark line paper makes where
+       it actually touches. */
+    0 2px 9px -4px rgba(0, 0, 0, 0.22);
+  /* A sheet of paper is a fixed object. Its height comes from its width, never
+     from how much is written on it — so the folds, the mottle and the fibre
+     stay exactly where they are no matter how the letter is edited. A4's
+     proportions; the text has to fit inside, which is the same constraint
+     writing on real paper has. */
+  /* Wider than A4. The desktop sheet is capped by viewport height, so for a
+     fixed height a wider sheet is a bigger sheet — and bigger paper means
+     bigger type for the same letter. This used to be 1:1.7 as a compromise with
+     the phone; the phone now has its own layout further down, so this is free
+     to be chosen for the desktop alone. Measured with the real letter: 1:1.7
+     allowed 9.1px, 1:1.2 allows 10.9px. Past about 1:1.1 it stops reading as a
+     page and the gain is under 5%. */
+  aspect-ratio: 1 / 1.2;
+  /* Type is sized from the sheet, not the viewport, so the letter breaks into
+     exactly the same lines at every screen size. Without this the same text
+     reflows to far more lines in a narrow column, and a phone fits less than
+     half of what a desktop does — meaning the paper would have to be sized for
+     the worst case and look empty everywhere else. */
+  container-type: inline-size;
+  /* No `overflow: hidden` on purpose. Without it the ratio is a minimum, not a
+     limit: a letter that fits gets exactly this sheet, and one that runs long
+     makes the sheet taller instead of having its last lines cut off. Every
+     paragraph is in the layout from the first frame (see .pending), so either
+     way the sheet is its final height before a single key strikes. */
+}
+
+/* ------------------------------------------------------------- controls -- */
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin: -2% 0 4%;
+  font-family: 'TT2020E', 'Courier Prime', monospace;
+  font-size: max(9px, 2.5cqw);
+  letter-spacing: 0.14em;
+  animation: chromeIn 600ms 250ms ease both;
+}
+
+.controlButton {
+  background: none;
+  border: 0;
+  padding: 4px 3px;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  color: var(--ink-faint);
+  border-bottom: 1px solid transparent;
+  transition: color 200ms ease;
+}
+.controlButton:hover { color: var(--ink) }
+
+/* ----------------------------------------------------------------- body -- */
+
+.body {
+  /* ~3.6% of the sheet's width, with a floor so it stays readable on a small
+     phone. The floor is the tightest constraint in the whole layout: below
+     ~340px of sheet it overrides the proportional size, which makes the text
+     relatively larger than its paper and eats the bottom margin.
+
+     This ratio — not the sheet's size — is what decides how much letter fits.
+     Widening the paper changes nothing on desktop (the height is capped, so a
+     wider sheet is a shorter one) and nothing on a phone (the sheet is already
+     as wide as the screen). The only levers are this number, the leading, and
+     the length of the letter. */
+  font-size: max(8.5px, 2.3cqw);
+  letter-spacing: 0.015em;
+  color: var(--ink);
+  transition: opacity 300ms ease;
+}
+.bodyMorphing { opacity: 0 }
+
+.para {
+  min-height: 1em;
+  color: var(--ink-body);
+  text-shadow: 0 0 0.5px rgba(44, 35, 24, 0.45);
+  /* TT2020 carries several cuts of every letter and rotates them through
+     `calt`. That is where the uneven inking comes from — not from per-character
+     markup, which the prototype correctly threw away. */
+  font-feature-settings: 'calt' 1, 'liga' 1;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* The prototype typed one long string and split it on newlines, so a blank
+   line between paragraphs rendered as an empty div one em tall. Paragraphs are
+   real elements here, so that gap has to be asked for. */
+.para + .para {
+  /* Paragraph breaks are the most expensive thing on a fixed sheet — each one
+     costs the better part of a line. */
+  margin-top: 0.6em;
+}
+
+.para {
+  font-family: 'TT2020E', 'Courier Prime', 'Courier New', monospace;
+  font-weight: 400;
+  line-height: 1.88;
+  font-size: 1em;
+}
+
+/* Text that has not been typed yet, and paragraphs still to come. `visibility`
+   rather than `display` on purpose: it keeps them in the layout, so the sheet
+   is its final height from the first frame and nothing on the paper — the
+   folds, the mottle, the fibre — ever moves. */
+.pending {
+  visibility: hidden;
+}
+
+
+/* A caret, not a block. The prototype used a filled rectangle roughly the width
+   of a character — a terminal cursor. A letter being typed wants the thin line
+   a typewriter leaves. */
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  /* Net zero horizontal space: the untyped remainder sits in the layout right
+     after this, and a cursor with real width would shift every line break by
+     2px until the moment it disappeared. */
+  margin-left: 0.1em;
+  margin-right: calc(-0.1em - 2px);
+  vertical-align: -0.18em;
+  background: var(--caret);
+  animation: blink 1.05s steps(1, end) infinite;
+}
+
+
+
+
+
+
+
+
+
+/* ------------------------------------------------------------- on a phone --
+   The desktop sheet is capped by viewport height so the whole letter is visible
+   at once. A phone cannot have both: its sheet is already as wide as the screen,
+   so fitting 1,400 characters on one screen would mean ~8.7px type.
+
+   So the phone gets a taller sheet and readable type, and the page scrolls —
+   which is what a long letter does on a phone anyway. The typing follows the
+   cursor down, so nobody has to chase it. */
+
+@media (max-width: 700px) {
+  .column {
+    justify-content: flex-start;
+    min-height: 0;
+    padding: 4vh 11px 16vh;
+  }
+
+  .sheetWrap {
+    /* No viewport-height cap: the sheet is allowed to be taller than the screen. */
+    width: min(620px, 100%);
+  }
+
+  .sheet {
+    /* A minimum, not a fixed size (see .sheet above): a short letter still
+       looks like a sheet of paper, and a long one makes it as tall as it
+       needs to be. */
+    aspect-ratio: 1 / 1.5;
+  }
+
+  .body {
+    /* cqw is a share of the sheet's *width*, which a phone cannot grow — so the
+       readable size has to be asked for directly here. */
+    font-size: max(12px, 2.8cqw);
+  }
+}
+
+/* --------------------------------------------------------------- player -- */
+
+/* A short nudge shown above the player when the page has settled and nobody
+   has started the music yet — typing is gated on the song actually sounding,
+   so without this a refused autoplay would just look like a broken page.
+   Carries its own pill background rather than sitting bare: it can land over
+   the cream paper as easily as the photo backdrop, and `--player-sub` bare
+   only ever had to read against the player's own dark pill. */
+.hint {
+  position: fixed;
+  z-index: 6;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px) + 56px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--player-bg);
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.8);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--player-title);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: hintIn 500ms ease both;
+}
+
+.player {
+  position: fixed;
+  z-index: 6;
+  bottom: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  /* `left: 50%` alone leaves the pill only half the viewport to lay out in,
+     which is plenty at desktop width and wraps the track name on a phone.
+     max-content frees it from that, and max-width keeps it on screen. */
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px 9px 10px;
+  border-radius: 999px;
+  background: var(--player-bg);
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.8);
+  animation: chromeIn 600ms 200ms ease both;
+}
+
+.playerButton {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border: 1px solid rgba(186, 210, 224, 0.42);
+  border-radius: 999px;
+  background: rgba(16, 29, 38, 0.5);
+  color: var(--player-fg);
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+/* An inline SVG sits on the text baseline like a letter would, which leaves a
+   descender's worth of space under it and pushes the glyph up. Blocking it
+   takes the baseline out of the arithmetic so flex centring is the whole
+   story. */
+.playerButton svg {
+  display: block;
+}
+.playerButton:hover {
+  border-color: rgba(186, 210, 224, 0.9);
+  background: rgba(52, 81, 97, 0.55);
+}
+
+.playerMeta { display: flex; flex-direction: column; gap: 3px }
+.playerTitle {
+  white-space: nowrap;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--player-title);
+}
+.playerArtist {
+  white-space: nowrap;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--player-sub);
+}
+
+.playerMeter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-left: 4px;
+}
+
+/* A small equaliser driven by the analyser. Bars are scaled rather than
+   resized, so the whole thing animates on the compositor and never triggers
+   layout — 13 bars at 60fps would be expensive any other way. */
+.viz {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 84px;
+  height: 13px;
+}
+
+.vizBar {
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--progress);
+  opacity: 0.75;
+  transform: scaleY(0.1);
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.playerTrack {
+  width: 84px;
+  height: 1px;
+  background: rgba(188, 211, 224, 0.24);
+  position: relative;
+  overflow: hidden;
+}
+.playerFill { position: absolute; inset: 0 auto 0 0; background: var(--progress) }
+
+/* On a narrow phone the track gives up its width before the song name does. */
+@media (max-width: 420px) {
+  .playerTrack,
+  .viz { width: 52px }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; opacity: 0 }
+}
+
+/* Under reduced motion the chrome must not stay hidden for its 2.6s delay:
+   removing the animation entirely drops the `both` fill and reveals the
+   element's base styles immediately. */
+@media (prefers-reduced-motion: reduce) {
+  .controls,
+  .player {
+    animation: none !important;
+  }
+}
+
+/* ----------------------------------------------------------- animations --
+   These must be declared here rather than in globals.css: CSS Modules rewrites
+   `animation-name` in this file to a scoped name, so the keyframes it points at
+   have to be scoped in the same file or the animation silently does nothing. */
+
+@keyframes blink {
+  0%, 46%   { opacity: 1 }
+  47%, 100% { opacity: 0.08 }
+}
+@keyframes chromeIn {
+  from { opacity: 0 }
+  to   { opacity: 1 }
+}
+@keyframes hintIn {
+  from { opacity: 0; transform: translate(-50%, 4px) }
+  to   { opacity: 1; transform: translate(-50%, 0) }
+}
