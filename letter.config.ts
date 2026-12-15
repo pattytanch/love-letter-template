@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-//  YOUR LETTER — this is the only file you need to edit.
+//  YOUR LETTER. This is the only file you need to edit.
 //
 //  Everything between the `backticks` is yours to change. Leave the backticks,
 //  commas and brackets where they are. See README.md for the full how-to.
@@ -12,9 +12,9 @@ const config = {
   /**
    * The letter, one paragraph per pair of backticks.
    *
-   * Aim for about 1,500 characters in total: enough to say something, and it
-   * still fits on one sheet without scrolling on a laptop. Longer works too;
-   * the paper just grows and the page scrolls.
+   * Aim for about 1,500 characters in total, which fits on one sheet on a
+   * laptop without scrolling. A longer letter makes the paper taller and the
+   * page scrolls.
    *
    * A line break inside a paragraph (like the sign-off below) is kept as-is.
    */
@@ -25,7 +25,7 @@ const config = {
 
     `When someone opens the page, it types itself out at the pace a person would write it, with little pauses after commas and full stops, as if someone were thinking between phrases.`,
 
-    `Keep it to about fifteen hundred characters. Long enough to say something real, short enough to read in one sitting.`,
+    `Keep it to about fifteen hundred characters so it fits on one sheet.`,
 
     `With love,
 Me`,
@@ -36,7 +36,7 @@ Me`,
    *
    * Put an .mp3 in the `public/audio/` folder and write its file name below,
    * e.g. file: 'our-song.mp3'. Leave file empty ('') and a soft synthesised
-   * chord plays instead, so there is always something to hear.
+   * chord plays instead.
    */
   song: {
     title: 'a song for you',
