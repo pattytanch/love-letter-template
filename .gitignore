@@ -1,7 +1,22 @@
+# Files git should never upload.
+
+# Installed and built files (recreated by npm install / npm run build)
 node_modules
 .next
 out
 next-env.d.ts
 *.tsbuildinfo
-.DS_Store
+
+# Secrets. This site needs none, but if you ever add one, keep it out of git.
+.env
+.env.*
+*.pem
+*.key
+
+# Hosting and editor settings that can hold account details
 .vercel
+.netlify
+
+# Logs and system files
+npm-debug.log*
+.DS_Store

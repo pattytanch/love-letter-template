@@ -124,6 +124,19 @@ Then open http://localhost:3000. Changes show up as you save.
 
 ---
 
+## Privacy
+
+- Anyone who has the link can open the letter. It isn't password-protected, but
+  the site asks search engines not to list the page, the photo or the song.
+- Keep your copy of the repository private (step 1). In a public repository,
+  anyone can read the letter and download your song and photo from GitHub.
+- Photos from a phone usually record where they were taken. The build removes
+  that from the photo on your website, but the file in your repository keeps
+  it. To remove it before uploading on an iPhone, tap Share → Options and turn
+  off Location.
+- The site loads nothing from other websites and sends no tracking or
+  analytics.
+
 ## Good to know
 
 - The letter waits for the music. Browsers don't allow sound until the visitor

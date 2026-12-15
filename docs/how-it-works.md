@@ -150,6 +150,28 @@ included file is a Latin subset (about 200 KB) with all the alternates kept.
 Characters outside it fall back to Courier Prime, then to the system's fonts.
 All fonts are self-hosted, so nothing is fetched from Google on load.
 
+## Security and privacy
+
+[`vercel.json`](../vercel.json) (Vercel) and
+[`public/_headers`](../public/_headers) (Netlify, Cloudflare Pages) send the
+same security headers with every page and file. If you change one, change the
+other.
+
+- The Content Security Policy only lets the page load scripts, styles, fonts,
+  images and audio from your own site, and `frame-ancestors 'none'` stops other
+  sites from showing the letter inside a frame. If you ever want to load
+  something from another website, add that site to the matching rule.
+- `X-Robots-Tag: noindex` asks search engines to skip the page and every file,
+  including the photo and the song.
+- `Referrer-Policy: no-referrer` keeps the letter's address out of any request
+  the browser makes.
+
+`npm run build` finishes by running
+[`scripts/clean-photos.mjs`](../scripts/clean-photos.mjs). It re-saves each
+published photo in `out/background/` without its metadata (GPS location, date,
+phone model), turned the right way up and no larger than 2000px. The files in
+`public/background/` are not changed.
+
 ## Reduced motion
 
 With `prefers-reduced-motion: reduce`, the whole letter appears at once, with no
